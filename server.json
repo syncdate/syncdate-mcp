@@ -1,0 +1,77 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.syncdate/mcp",
+  "title": "SYNCDATE",
+  "description": "Calendar sync management on every plan; calendar events on Plus, Pro and Team. OAuth 2.0 + PKCE.",
+  "version": "1.0.0",
+  "websiteUrl": "https://syncdate.app/mcp",
+  "repository": {
+    "url": "https://github.com/syncdate/syncdate-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://syncdate.app/app-icon-1024.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://syncdate.app/api/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "publisher": "Duma Digital Solutions",
+      "supportEmail": "support@syncdate.app",
+      "categories": [
+        "productivity",
+        "calendar",
+        "scheduling",
+        "integrations"
+      ],
+      "tags": [
+        "calendar",
+        "calendar-sync",
+        "google-calendar",
+        "outlook",
+        "icalendar",
+        "ical",
+        "caldav",
+        "icloud",
+        "fastmail",
+        "nextcloud",
+        "two-way-sync",
+        "scheduling",
+        "free-busy",
+        "oauth",
+        "pkce",
+        "remote-mcp",
+        "remote-server",
+        "http",
+        "privacy"
+      ],
+      "auth": {
+        "type": "oauth2",
+        "flow": "authorization_code_pkce",
+        "discoveryUrl": "https://syncdate.app/.well-known/oauth-authorization-server",
+        "scopes": [
+          "calendar:read",
+          "calendar:write",
+          "sync:read",
+          "sync:manage",
+          "account:manage"
+        ]
+      },
+      "plan": {
+        "tier": "free-and-paid",
+        "freeTierAccess": true,
+        "note": "Platform MCP (47 tools) on every plan. Calendar Hub MCP (7 tools) on Plus, Pro and Team. Team admin tools need admin access."
+      }
+    }
+  }
+}
