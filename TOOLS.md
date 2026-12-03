@@ -1,81 +1,101 @@
 # SYNCDATE MCP tools
 
-54 tools. 47 are Platform MCP tools on every plan. 7 are Calendar Hub tools on Plus, Pro and Team.
+64 tools. Server URL: `https://syncdate.app/api/mcp`. The live catalog is at https://syncdate.app/mcp#tools.
 
-Server URL: `https://syncdate.app/api/mcp`. The live catalog is at https://syncdate.app/mcp#tools.
+This file is generated from the server's tool catalog on 2026-12-03. Do not edit it by hand.
 
-This file is generated from the server's tool registry. Do not edit it by hand.
+Each tool declares `title`, `readOnlyHint`, `destructiveHint` and `openWorldHint`. Some tools are available only when your SYNCDATE account includes them; a tool that is not available says so when called.
 
-## Annotations
+## Accounts
 
-- `readOnlyHint: true`: the tool reads data and changes nothing.
-- `destructiveHint: true`: the tool can change or remove existing data. `false` means the tool only adds data or makes a reversible change.
-- 24 tools are read-only. 11 tools carry `destructiveHint: true`.
-- Every tool has a title, `readOnlyHint` and (for write tools) `destructiveHint`.
+| Tool | What it does | Permission | Behavior |
+|---|---|---|---|
+| `connect_account` | Start a Google or Outlook connection | `account:manage` | Changes data |
+| `connect_account_status` | Check whether a connection finished | `account:manage` | Read-only |
+| `connect_caldav_account` | Get a link to connect iCloud, Fastmail or Nextcloud in your browser | `account:manage` | Read-only |
+| `connect_ical_feed` | Add a read-only .ics feed as a source; a feed with a login opens in your browser | `account:manage` | Changes data |
+| `disconnect_account` | Disconnect an account after resolving dependent syncs; excludes your sign-in account | `account:manage` | Changes data, and can remove things |
+| `get_billing_link` | Get a link to manage, cancel or resume your subscription | `account:manage` | Read-only |
+| `get_email_preferences` | Read optional email preferences | `account:manage` | Read-only |
+| `get_plan_usage` | Read plan limits and current usage | `account:manage` | Read-only |
+| `list_account_activity` | Read what was done in your own account | `account:manage` | Read-only |
+| `list_mcp_connections` | List connected AI assistants | `account:manage` | Read-only |
+| `reauth_account` | Re-authorize an account that needs attention | `account:manage` | Changes data |
+| `rename_account` | Rename a connected account | `account:manage` | Changes data |
+| `request_account_deletion` | Email a link to review account deletion choices | `account:manage` | Changes data, and can remove things |
+| `revoke_mcp_connection` | Revoke a connected AI assistant | `account:manage` | Changes data, and can remove things |
+| `set_email_preferences` | Update optional email preferences | `account:manage` | Changes data |
 
-## Plan tiers
+## Calendars
 
-- **Every plan**: Platform MCP. Free, Plus, Pro and Team.
-- **Plus, Pro, Team**: Calendar Hub MCP. These tools need the `calendar:read` or `calendar:write` scope. A Free account gets Platform MCP only, even if the client asks for calendar scopes.
-- Team administration tools also need team admin access.
+| Tool | What it does | Permission | Behavior |
+|---|---|---|---|
+| `end_booking_link` | End a booking link | `calendar:write` | Changes data, and can remove things |
+| `find_free_time` | Free time across every calendar in one call | `calendar:read` | Read-only |
+| `get_booking_availability` | Find available times on a booking link | `calendar:read` | Read-only |
+| `get_booking_status` | Check a booking attempt | `calendar:read` | Read-only |
+| `get_event` | One event by ID | `calendar:read` | Read-only |
+| `list_accounts` | Connected accounts and their providers | `calendar:read` | Read-only |
+| `list_available_calendars` | Calendars available for syncs, with partner information and plan limits | `calendar:read` | Read-only |
+| `list_booking_links` | List your booking links and allowance | `calendar:read` | Read-only |
+| `list_calendars` | Every calendar across every connected account | `calendar:read` | Read-only |
+| `list_events` | Events from a calendar in a time range | `calendar:read` | Read-only |
+| `publish_booking_link` | Publish a booking link | `calendar:write` | Changes data |
+| `scan_mirrored_events` | Find events that appear on multiple calendars | `sync:read` | Read-only |
+| `set_calendar_visibility` | Show or hide calendars in the calendar view | `account:manage` | Changes data |
+| `update_booking_link` | Change a booking link's settings | `calendar:write` | Changes data, and can remove things |
 
-## Tools
+## Events
 
-| Tool | Title | Purpose | Scope | Plan | readOnlyHint | destructiveHint |
-|---|---|---|---|---|---|---|
-| `find_free_time` | Find free time | Find free (unbooked) time slots within a window across one or more calendars. | `calendar:read` | Plus, Pro, Team | true | n/a |
-| `get_event` | Get event | Get a single calendar event by account, provider calendar id, and provider event id. | `calendar:read` | Plus, Pro, Team | true | n/a |
-| `list_accounts` | List connected accounts | List all active calendar accounts connected to this SYNCDATE user. | `calendar:read` | Every plan | true | n/a |
-| `list_available_calendars` | List available calendars | List all calendars across all connected accounts, including sync partner info and entitlement caps. | `calendar:read` | Every plan | true | n/a |
-| `list_calendars` | List calendars | List all calendars across all connected accounts for this SYNCDATE user. | `calendar:read` | Plus, Pro, Team | true | n/a |
-| `list_events` | List events | List events from a single calendar in a time range. | `calendar:read` | Plus, Pro, Team | true | n/a |
-| `create_event` | Create event | Create a new calendar event. | `calendar:write` | Plus, Pro, Team | false | false |
-| `delete_event` | Delete event | Permanently delete an event from a calendar. | `calendar:write` | Plus, Pro, Team | false | true |
-| `update_event` | Update event | Update an existing event in place. | `calendar:write` | Plus, Pro, Team | false | true |
-| `get_sync` | Get sync details | Get details of a single sync including last 5 run summaries and any recent error. | `sync:read` | Every plan | true | n/a |
-| `get_sync_health` | Get sync health | Get a consolidated health snapshot for a sync process | `sync:read` | Every plan | true | n/a |
-| `get_sync_run` | Get sync run | Get details of a single sync run including per-event-type counts (created, updated, deleted, skipped, reconciled) and error codes. | `sync:read` | Every plan | true | n/a |
-| `list_activity` | List activity | Read your home activity feed. | `sync:read` | Every plan | true | false |
-| `list_sync_runs` | List sync runs | List recent sync run summaries for a sync process. | `sync:read` | Every plan | true | n/a |
-| `list_syncs` | List syncs | List all sync processes owned by this SYNCDATE user with their current status and participating calendars. | `sync:read` | Every plan | true | n/a |
-| `preview_sync_edit` | Preview sync edit | Preview the impact of proposed sync settings before applying an edit. | `sync:read` | Every plan | true | false |
-| `scan_mirrored_events` | Scan mirrored events | Check calendars for events that appear to mirror each other. | `sync:read` | Every plan | true | false |
-| `create_sync` | Create sync | Create a new sync process spanning two or more calendars. | `sync:manage` | Every plan | false | false |
-| `delete_sync` | Delete sync | Delete a sync process. | `sync:manage` | Every plan | false | true |
-| `finish_sync_delete` | Finish sync deletion and keep copies | Finish a held sync deletion while keeping the remaining event copies. | `sync:manage` | Every plan | false | true |
-| `pause_sync` | Pause sync | Pause a sync. | `sync:manage` | Every plan | false | false |
-| `resume_sync` | Resume sync | Resume a previously paused sync. | `sync:manage` | Every plan | false | false |
-| `trigger_sync` | Trigger sync run | Manually trigger a sync run. | `sync:manage` | Every plan | false | false |
-| `update_sync` | Update sync | Update an existing sync in place | `sync:manage` | Every plan | false | true |
-| `connect_account` | Connect Google or Outlook account | Start an OAuth connect flow for a new Google or Outlook account. | `account:manage` | Every plan | false | false |
-| `connect_account_status` | Check connect status | Poll the status of an OAuth connect flow started by connect_account or reauth_account. | `account:manage` | Every plan | true | n/a |
-| `connect_caldav_account` | Connect CalDAV account | Connect a CalDAV calendar account (iCloud, Fastmail, or Nextcloud) using username and password. | `account:manage` | Every plan | false | false |
-| `connect_ical_feed` | Connect iCal feed | Connect a read-only iCal feed (.ics URL). | `account:manage` | Every plan | false | false |
-| `disconnect_account` | Disconnect account | Permanently disconnect a calendar account. | `account:manage` | Every plan | false | true |
-| `file_support_case` | File a support request | Create a support request for your SYNCDATE account. | `account:manage` | Every plan | false | false |
-| `get_billing_link` | Get billing link | Get a same-origin link to the billing page or plan selection. | `account:manage` | Every plan | true | false |
-| `get_email_preferences` | Get email preferences | Read your optional email preferences. | `account:manage` | Every plan | true | false |
-| `get_plan_usage` | Get plan and usage | Read your plan limits and current usage. | `account:manage` | Every plan | true | false |
-| `get_support_case` | Read a support request | Read one of your support requests and its messages. | `account:manage` | Every plan | true | n/a |
-| `get_team` | Get team | Read the owner-only Team settings page, including members, invitations, billing summary and onboarding link. | `account:manage` | Every plan | true | false |
-| `get_team_sync_policy` | Get team sync policy | Read the Team sync policy and its application status. | `account:manage` | Every plan | true | false |
-| `invite_team_member` | Invite team members | Invite 1–20 email addresses to the Team per call. | `account:manage` | Every plan | false | false |
-| `list_mcp_connections` | List MCP connections | List your active connected agents. | `account:manage` | Every plan | true | false |
-| `list_support_cases` | List support requests | List your support requests and unread count. | `account:manage` | Every plan | true | n/a |
-| `mark_support_case_read` | Mark support request read | Mark one of your support requests as read. | `account:manage` | Every plan | false | false |
-| `preview_team_sync_policy` | Preview team sync policy | Preview the impact of a Team sync policy at its expected revision. | `account:manage` | Every plan | true | false |
-| `publish_team_sync_policy` | Publish team sync policy | Publish a Team sync policy at its expected revision. | `account:manage` | Every plan | false | false |
-| `reauth_account` | Re-authorize account | Re-authorize a stale account. | `account:manage` | Every plan | false | false |
-| `remove_team_auto_join_domain` | Remove Team auto-join domain | Remove a verified auto-join domain from a Team. | `account:manage` | Every plan | false | true |
-| `rename_account` | Rename account | Set or clear the nickname for a connected calendar account. | `account:manage` | Every plan | false | false |
-| `reply_to_support_case` | Reply to a support request | Reply to one of your support requests using the version you last read. | `account:manage` | Every plan | false | false |
-| `request_account_deletion` | Request account deletion | Emails the account owner a link that opens the account deletion dialog with your choices preselected. | `account:manage` | Every plan | false | true |
-| `request_team_auto_join_domain` | Request Team auto-join domain | Request adding an auto-join domain by providing a work email address at that domain. | `account:manage` | Every plan | false | false |
-| `revoke_mcp_connection` | Revoke MCP connection | Revoke one of your connected agents. | `account:manage` | Every plan | false | true |
-| `set_calendar_visibility` | Set calendar visibility | Show or hide calendars in the calendar view. | `account:manage` | Every plan | false | false |
-| `set_email_preferences` | Set email preferences | Update one or more optional email preferences. | `account:manage` | Every plan | false | false |
-| `update_team` | Update team | Rename a Team. | `account:manage` | Every plan | false | false |
-| `update_team_invite` | Update team invitation | Resend, revoke, or get the live acceptance link for a Team invitation. | `account:manage` | Every plan | false | true |
-| `update_team_member` | Update team member | Make an active Team member an admin or remove a member from the Team. | `account:manage` | Every plan | false | true |
+| Tool | What it does | Permission | Behavior |
+|---|---|---|---|
+| `book_scheduling_link` | Book a time and receive a calendar invitation | `calendar:write` | Changes data |
+| `create_event` | Create an event on a writable calendar | `calendar:write` | Changes data |
+| `delete_event` | Delete an event by ID | `calendar:write` | Changes data, and can remove things |
+| `update_event` | Change an event's time, title or description | `calendar:write` | Changes data, and can remove things |
 
-`n/a` means the tool is read-only, so the destructive hint does not apply.
+## Syncs
+
+| Tool | What it does | Permission | Behavior |
+|---|---|---|---|
+| `create_sync` | Build a new sync between calendars, including a Linked sync | `sync:manage` | Changes data, and can remove things |
+| `delete_sync` | Remove a sync, optionally cleaning up what it created | `sync:manage` | Changes data, and can remove things |
+| `finish_sync_delete` | Finish a held deletion while keeping remaining copies | `sync:manage` | Changes data, and can remove things |
+| `get_event_history` | What happened to an event: changes, copies, removals | `sync:read` | Read-only |
+| `get_sync` | Core sync detail and recent run summaries | `sync:read` | Read-only |
+| `get_sync_health` | Whether a sync is healthy, and why not | `sync:read` | Read-only |
+| `get_sync_run` | Counts and error codes from one run | `sync:read` | Read-only |
+| `list_activity` | Read recent sync and calendar activity | `sync:read` | Read-only |
+| `list_sync_runs` | Recent runs for a sync | `sync:read` | Read-only |
+| `list_syncs` | List sync processes with status | `sync:read` | Read-only |
+| `pause_sync` | Stop a sync without deleting it | `sync:manage` | Changes data |
+| `preview_sync_edit` | Preview the impact of proposed sync changes | `sync:read` | Read-only |
+| `put_back_copy` | Put back one copy that was removed from a calendar | `sync:manage` | Changes data |
+| `resume_sync` | Start a paused sync again | `sync:manage` | Changes data |
+| `trigger_sync` | Request a sync run, subject to backoff and rate limits | `sync:manage` | Changes data, and can remove things |
+| `update_sync` | Change direction, calendars or settings | `sync:manage` | Changes data, and can remove things |
+
+## Support
+
+| Tool | What it does | Permission | Behavior |
+|---|---|---|---|
+| `file_support_case` | Create a support request | `account:manage` | Changes data |
+| `get_support_case` | Read a support request and its messages | `account:manage` | Read-only |
+| `list_support_cases` | List support requests and unread count | `account:manage` | Read-only |
+| `mark_support_case_read` | Mark a support request as read | `account:manage` | Changes data |
+| `reply_to_support_case` | Reply to a support request | `account:manage` | Changes data |
+
+## Teams
+
+| Tool | What it does | Permission | Behavior |
+|---|---|---|---|
+| `get_team` | Read Team settings, members and billing summary | `account:manage` | Read-only |
+| `get_team_sync_policy` | Read the Team sync policy | `account:manage` | Read-only |
+| `invite_team_member` | Invite someone to a Team | `account:manage` | Changes data |
+| `preview_team_sync_policy` | Preview a proposed Team sync policy | `account:manage` | Read-only |
+| `publish_team_sync_policy` | Publish a Team sync policy | `account:manage` | Changes data, and can remove things |
+| `remove_team_auto_join_domain` | Remove a verified Team email domain | `account:manage` | Changes data, and can remove things |
+| `request_team_auto_join_domain` | Request verification of a Team email domain | `account:manage` | Changes data |
+| `update_team` | Rename a Team | `account:manage` | Changes data |
+| `update_team_invite` | Update or revoke a Team invitation | `account:manage` | Changes data, and can remove things |
+| `update_team_member` | Change a Team member's role or access | `account:manage` | Changes data, and can remove things |

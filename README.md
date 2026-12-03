@@ -31,11 +31,19 @@ Cline needs `"type": "streamableHttp"`. See [llms-install.md](llms-install.md).
 
 ## What you get
 
-- **Platform MCP**, every plan, 47 tools: syncs, connected accounts, activity, preferences, support requests, Team administration and assistant connections.
-- **Calendar Hub MCP**, Plus, Pro and Team, 7 tools: `list_calendars`, `list_events`, `get_event`, `find_free_time`, `create_event`, `update_event`, `delete_event`.
-- A Free account gets Platform MCP only, even if the client asks for calendar permissions.
+64 tools in six groups:
 
-The full list of 54 tools, with scope, plan and the `readOnlyHint` and `destructiveHint` of each tool, is in [TOOLS.md](TOOLS.md). It was generated from the server's tool registry on 2026-11-16. The live catalog is at https://syncdate.app/mcp#tools.
+- **Accounts:** connect Google, Outlook, iCloud, Fastmail, Nextcloud and iCal feeds, re-connect, rename, disconnect. iCloud and other CalDAV logins happen on a SYNCDATE page in your browser, never in chat.
+- **Calendars and events:** list calendars and events, find free time, create, move and delete events, and manage booking links.
+- **Syncs:** create, change, pause, resume, run and delete syncs; check health, runs and event history; explain why an event was or was not copied.
+- **Support:** open and answer support requests.
+- **Teams:** team settings, members, invites and sync policies for team admins.
+
+Some tools are available only when your SYNCDATE account includes them. A tool that is not available says so when it is called.
+
+The full list, with the permission and behavior of each tool, is in [TOOLS.md](TOOLS.md). It was generated from the server's tool catalog on 2026-12-03. The live catalog is at https://syncdate.app/mcp#tools.
+
+Agent skills for Claude Code, Codex, Cursor and Gemini CLI are in [syncdate/syncdate-plugins](https://github.com/syncdate/syncdate-plugins).
 
 ## Security and privacy
 
@@ -57,7 +65,7 @@ Official MCP Registry name: `app.syncdate/mcp`. The manifest is [server.json](se
 
 | File | Use |
 |---|---|
-| [TOOLS.md](TOOLS.md) | All 54 tools with scope, plan and annotations |
+| [TOOLS.md](TOOLS.md) | All 64 tools with permission and behavior |
 | [llms-install.md](llms-install.md) | Install steps for Cline and other agents |
 | [server.json](server.json) | Official MCP Registry manifest |
 | [glama.json](glama.json) | Maintainer claim for the Glama directory |

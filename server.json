@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.syncdate/mcp",
   "title": "SYNCDATE",
-  "description": "Calendar sync management on every plan; calendar events on Plus, Pro and Team. OAuth 2.0 + PKCE.",
-  "version": "1.0.0",
+  "description": "Read calendars, find free time, manage events and run syncs across Google, Outlook and iCloud.",
+  "version": "1.1.0",
   "websiteUrl": "https://syncdate.app/mcp",
   "repository": {
     "url": "https://github.com/syncdate/syncdate-mcp",
@@ -66,11 +66,6 @@
           "sync:manage",
           "account:manage"
         ]
-      },
-      "plan": {
-        "tier": "free-and-paid",
-        "freeTierAccess": true,
-        "note": "Platform MCP (47 tools) on every plan. Calendar Hub MCP (7 tools) on Plus, Pro and Team. Team admin tools need admin access."
       }
     }
   }

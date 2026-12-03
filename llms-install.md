@@ -17,6 +17,6 @@ SYNCDATE MCP is a hosted server. Nothing to download, build or run.
 ```
 
 3. Cline opens a browser window. Sign in to SYNCDATE and approve the permissions.
-4. Ask Cline to list your SYNCDATE syncs. A Free account gets platform tools only. Calendar event tools need Plus, Pro or Team.
+4. Ask Cline to list your SYNCDATE syncs. If a tool is not available for your account, it says so.
 
 No API key. Setup steps for other clients: https://syncdate.app/mcp
